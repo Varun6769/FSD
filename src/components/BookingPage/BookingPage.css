@@ -1,0 +1,301 @@
+/* BookingPage.css */
+.booking-page {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+.booking-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.booking-header h1 {
+  color: #2E8B57;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.booking-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.step-number.active {
+  background-color: #2E8B57;
+}
+
+.progress-step span {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+}
+
+.progress-connector {
+  flex: 1;
+  height: 2px;
+  background-color: #ddd;
+  margin: 0 10px;
+}
+
+.booking-card {
+  display: flex;
+  gap: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.booking-card form {
+  flex: 2;
+}
+
+.booking-info {
+  flex: 1;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  height: fit-content;
+}
+
+.booking-info h3 {
+  color: #2E8B57;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.booking-info ul {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.booking-info li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.booking-info i {
+  color: #2E8B57;
+  margin-right: 10px;
+}
+
+.booking-contact {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.booking-contact h3 {
+  margin-bottom: 10px;
+}
+
+.booking-contact p {
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.form-step {
+  margin-bottom: 20px;
+}
+
+.form-step h2 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.form-section {
+  margin-bottom: 20px;
+}
+
+.form-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+  outline: none;
+  border-color: #2E8B57;
+  box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.1);
+}
+
+.form-section textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.help-text {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-section {
+  flex: 1;
+}
+
+.map-container {
+  height: 250px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.map-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #e9e9e9;
+  color: #666;
+}
+
+.map-placeholder i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #2E8B57;
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.next-btn, .back-btn, .confirm-booking-btn {
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 1rem;
+}
+
+.next-btn {
+  background: #2E8B57;
+  color: white;
+}
+
+.next-btn:hover {
+  background: #26734d;
+}
+
+.back-btn {
+  background: #f8f9fa;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.back-btn:hover {
+  background: #e9ecef;
+}
+
+.confirm-booking-btn {
+  background: #ffd400;
+  color: #111;
+}
+
+.confirm-booking-btn:hover {
+  background: #e6bf00;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .booking-card {
+    flex-direction: column;
+  }
+  
+  .progress-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .progress-connector {
+    display: none;
+  }
+  
+  .progress-step {
+    margin: 0 10px 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    padding: 15px;
+  }
+  
+  .booking-header h1 {
+    font-size: 2rem;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .button-group {
+    flex-direction: column;
+  }
+  
+  .next-btn, .back-btn, .confirm-booking-btn {
+    width: 100%;
+  }
+}
