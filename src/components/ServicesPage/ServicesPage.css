@@ -254,6 +254,59 @@
   background: #26734d;
 }
 
+/* Mobile improvements (only affect <900px) */
+/* Keep desktop behavior unchanged */
+@media (max-width: 900px) {
+  .mobile-filters-toggle-wrapper {
+    display: block;
+    width: 100%;
+    text-align: right;
+    margin-bottom: 10px;
+  }
+
+  .mobile-filters-toggle {
+    background: #2E8B57;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .filters-sidebar.hidden {
+    display: none;
+  }
+
+  .service-details {
+    padding: 14px;
+  }
+
+  .service-image {
+    height: 160px;
+  }
+
+  .service-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .book-now-btn {
+    padding: 10px;
+    font-size: 1rem;
+  }
+
+  /* Make filters sticky only on wide screens; remove on mobile to avoid overlap */
+  .filters-sidebar {
+    position: static;
+    box-shadow: none;
+    padding: 12px;
+  }
+}
+
 .no-services {
   grid-column: 1 / -1;
   text-align: center;

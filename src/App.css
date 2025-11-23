@@ -31,7 +31,6 @@ body { font-family: 'Poppins', Arial, sans-serif; background: #f8f9fc; color: #3
 }
 
 .logo { font-size: 1.4rem; font-weight: 700; }
-
 .menu-btn {
   font-size: 18px;
   background: transparent;
@@ -405,6 +404,139 @@ body { font-family: 'Poppins', Arial, sans-serif; background: #f8f9fc; color: #3
   /* Adjust topbar-left translation for mobile */
   .app-root.sidebar-open .topbar-left {
     transform: translateX(220px);
+  }
+}
+
+/* Additional small-screen topbar fixes to avoid overlap */
+@media (max-width: 580px) {
+  .topbar {
+    padding: 8px 12px;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* allow left area to shrink and avoid pushing into right area */
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  /* Make sure logo truncates cleanly on narrow screens */
+  .logo {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55%;
+  }
+
+  /* Move auth links to flow after left block instead of absolute positioning */
+  .topbar-right {
+    position: static;
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+
+  /* Prevent sidebar-open push on the topbar left on very small screens */
+  .app-root.sidebar-open .topbar-left {
+    transform: translateX(0);
+  }
+
+  /* Slightly reduce sizes for menu and auth to fit */
+  .menu-btn { padding: 6px 8px; font-size: 16px; }
+  .topbar-right .auth { margin: 0 4px; }
+}
+
+/* Strong mobile override to prevent any overlap on narrow screens */
+@media (max-width: 640px) {
+  /* Make topbar layout flexible and allow wrapping */
+  .topbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 8px 12px !important;
+  }
+
+  /* Left area (menu + logo) should be able to shrink so it doesn't push right area */
+  .topbar-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  /* Keep the logo readable but truncated to avoid overflow */
+  .logo {
+    font-size: 1rem !important;
+    max-width: 55% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Force the right block to flow normally (override earlier absolute positioning) */
+  .topbar-right {
+    position: static !important;
+    margin-left: auto !important;
+    display: flex !important;
+    gap: 6px !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Hide decorative separators on tight layouts */
+  .topbar-right .sep { display: none !important; }
+
+  /* Slightly reduce sizes to fit narrow viewports */
+  .menu-btn { padding: 6px 8px !important; font-size: 16px !important; }
+  .topbar-right .auth { margin: 0 4px !important; font-size: 0.95rem !important; }
+
+  /* If the admin/auth links include long text, hide the text portion and show only icons at very small widths */
+  @media (max-width: 420px) {
+    .topbar-right .auth { padding: 6px 8px !important; }
+    .topbar-right .auth span { display: none !important; }
+    .logo { max-width: 48% !important; }
+  }
+}
+
+/* Sidebar adjustment for mobile: start below the fixed topbar so items aren't hidden */
+@media (max-width: 760px) {
+  /* assumes topbar height ~60px */
+  .sidebar {
+    top: 60px !important;
+    height: calc(100% - 60px) !important;
+    width: 280px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+
+  /* place close button inside the visible area of the drawer */
+  .sidebar-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 22px;
+    margin-bottom: 0;
+  }
+
+  /* ensure title is visible and not pushed under topbar */
+  .sidebar-title {
+    margin-top: 12px;
+  }
+
+  /* When sidebar opens on mobile, don't push main content aside; use overlay instead */
+  .app-root.sidebar-open .main-content {
+    margin-left: 0 !important;
   }
 }
 

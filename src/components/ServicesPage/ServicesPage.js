@@ -1,11 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './ServicesPage.css';
 
 const ServicesPage = () => {
+  const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [priceRange, setPriceRange] = useState([0, 10000]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showFilters, setShowFilters] = useState(true);
+
+  useEffect(() => {
+    // Hide filters by default on small screens for better UX
+    const handleResize = () => {
+      setShowFilters(window.innerWidth > 900);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Mock data for services
   const services = [
@@ -99,8 +112,19 @@ const ServicesPage = () => {
       </div>
 
       <div className="services-container">
+        {/* Mobile filter toggle (visible on small screens) */}
+        <div className="mobile-filters-toggle-wrapper">
+          <button
+            className="mobile-filters-toggle"
+            type="button"
+            onClick={() => setShowFilters(prev => !prev)}
+          >
+            {showFilters ? 'Hide Filters' : 'Show Filters'}
+          </button>
+        </div>
+
         {/* Sidebar Filters */}
-        <div className="filters-sidebar">
+        <div className={`filters-sidebar ${showFilters ? '' : 'hidden'}`}>
           <div className="filter-section">
             <h3>Search</h3>
             <div className="search-box">
@@ -212,7 +236,13 @@ const ServicesPage = () => {
                       <span className="service-category">{service.category}</span>
                     </div>
                     <div className="service-price">₹{service.price}</div>
-                    <button className="book-now-btn">Book Now</button>
+                    <button
+                      type="button"
+                      className="book-now-btn"
+                      onClick={() => navigate('/booking')}
+                    >
+                      Book Now
+                    </button>
                   </div>
                 </div>
               ))
